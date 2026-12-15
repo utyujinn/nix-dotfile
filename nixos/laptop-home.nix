@@ -68,7 +68,6 @@
     ./home/alacritty.nix
     ./home/git.nix
     ./home/xkeysnail.nix
-    ./home/rclone.nix
     ./home/espanso.nix
     ./home/tmux.nix
     ./home/cursor.nix

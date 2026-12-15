@@ -23,7 +23,6 @@
     ./home/yazi.nix
     ./home/alacritty.nix
     ./home/git.nix
-    ./home/rclone.nix
     ./home/tmux.nix
     ./home/misc.nix
     ./home/claude.nix

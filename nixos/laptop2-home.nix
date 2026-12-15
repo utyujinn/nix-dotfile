@@ -27,7 +27,6 @@
     ./home/yazi.nix
     ./home/alacritty.nix
     ./home/git.nix
-    ./home/rclone.nix
     ./home/espanso.nix
     ./home/tmux.nix
     ./home/cursor.nix
