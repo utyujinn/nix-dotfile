@@ -7,6 +7,42 @@
   programs = {
     zsh.enable=true;
     nix-ld.enable = true;
+    nix-ld = {
+      libraries = with pkgs; [
+        glib
+        gtk3
+        nss
+        nspr
+        atk
+        at-spi2-atk
+        dbus
+        libdrm
+        gdk-pixbuf
+        pango
+        cairo
+        alsa-lib
+        mesa
+        libGL
+        libgbm
+        expat
+        libxkbcommon
+        wayland
+        cups
+        stdenv.cc.cc.lib
+        xorg.libX11
+        xorg.libXcomposite
+        xorg.libXdamage
+        xorg.libXext
+        xorg.libXfixes
+        xorg.libXrandr
+        xorg.libxcb
+        xorg.libxcb
+        xorg.libXrender
+        xorg.libXi
+        xorg.libXtst
+        systemd
+      ];
+    };
   };
 
   nixpkgs.config.allowUnfree = true;
@@ -45,6 +81,7 @@
     useGlobalPkgs = true;
     useUserPackages = true;
     backupFileExtension = "hm-bak";
+    extraSpecialArgs = { inherit inputs; };
   };
 
   time.timeZone = "Asia/Tokyo";
@@ -108,7 +145,7 @@
     capSysAdmin = true;
   };
   
-  networking.nameservers = [ "1.1.1.3" "1.0.0.3" ];
+  #networking.nameservers = [ "1.1.1.3" "1.0.0.3" ];
   networking.wireless.iwd.enable=true;
   hardware.bluetooth.enable=true;
 
@@ -199,6 +236,19 @@
     };
 
     xserver.wacom.enable = true;
+    cloudflared = {
+      enable = true;
+      tunnels = {
+        "laptop" = {
+          credentialsFile = "/etc/cloudflared/laptop.json";
+          default = "http_status:404";
+          ingress = {
+            "tmp.utyujin.com" = "http://localhost:8086";
+          };
+        };
+      };
+    };
+
   };
 
   programs.steam = {
@@ -239,6 +289,8 @@
 		gtkwave
 		kicad
 		gnuplot
+    voicevox
+    typst
 
     # Text Editors
     vim
@@ -309,6 +361,7 @@
     iio-sensor-proxy
     gnomeExtensions.screen-rotate
 		rustdesk
+    cifs-utils
 
     # Desktop
     xrandr
@@ -370,6 +423,7 @@
 
   environment.sessionVariables = {
     PATH = "$PATH:.";
+    LD_LIBRARY_PATH = "/run/current-system/sw/share/nix-ld/lib";
     XDG_DATA_DIRS = lib.mkForce (
       "${pkgs.gtk3}/share/gsettings-schemas/${pkgs.gtk3.name}:" +
       "${pkgs.gsettings-desktop-schemas}/share/gsettings-schemas/${pkgs.gsettings-desktop-schemas.name}:" +
@@ -393,4 +447,19 @@
       qwen-code = final.callPackage ./mypackage/qwen-code.nix {};
     })
   ];
+
+  fileSystems."/home/utyujin/1smb" = {
+    device = "//100.93.15.119/unia";
+    fsType = "cifs";
+    options = [
+      "x-systemd.automount"
+      "noauto"
+      "x-systemd.idle-timeout=60"
+      "x-systemd.device-timeout=5s"
+      "x-systemd.mount-timeout=5s"
+      "credentials=/home/utyujin/smb-credentials"
+      "uid=1000"
+      "gid=100"
+    ];
+  };
 }

@@ -25,6 +25,18 @@ let
           TOKEN_SAVIOR_CLIENT = "claude-code";
         };
       };
+      browsermcp = {
+        type = "stdio";
+        command = "${pkgs.nodejs}/bin/npx";
+        args = [ "-y" "@browsermcp/mcp@latest" ];
+        env = { };
+      };
+      playwright = {
+        type = "stdio";
+        command = "${pkgs.nodejs}/bin/npx";
+        args = [ "-y" "@playwright/mcp@latest" ];
+        env = { };
+      };
     };
   });
 in

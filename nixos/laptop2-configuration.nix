@@ -45,6 +45,7 @@
     useGlobalPkgs = true;
     useUserPackages = true;
     backupFileExtension = "hm-bak";
+    extraSpecialArgs = { inherit inputs; };
   };
 
   time.timeZone = "Asia/Tokyo";
@@ -259,6 +260,7 @@
     pavucontrol
     brightnessctl
     wlsunset
+    arandr
 
     # Tablet UI
     iwgtk
