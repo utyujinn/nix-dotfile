@@ -150,7 +150,7 @@
   
   #networking.nameservers = [ "1.1.1.3" "1.0.0.3" ];
   networking.wireless.iwd.enable=true;
-  hardware.bluetooth.enable=true;
+  hardware.bluetooth.enable=false; # 使っていないので切る
 
   fonts = {
     packages = with pkgs; [
@@ -223,10 +223,13 @@
         BACKLIGHT_CONTROL_ON_AC = 0;
         BACKLIGHT_CONTROL_ON_BAT = 0;
         RESTORE_DEVICE_STATE_ON_STARTUP = 0;
-        DEVICES_TO_ENABLE_ON_STARTUP = "wifi bluetooth";
+        DEVICES_TO_ENABLE_ON_STARTUP = "wifi";
+        DEVICES_TO_DISABLE_ON_STARTUP = "bluetooth";
         # 電池のときは省電力寄りにする（重く感じたらこの2行を消す）
         PLATFORM_PROFILE_ON_BAT = "low-power";
         CPU_BOOST_ON_BAT = 0;
+        AMDGPU_ABM_LEVEL_ON_BAT = 3; # 画面の省電力（色と明るさの自動調整）
+        PCIE_ASPM_ON_BAT = "powersupersave"; # Wi-Fi が不安定になったら消す
       };
     };
     
