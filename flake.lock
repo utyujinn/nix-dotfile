@@ -1,5 +1,21 @@
 {
   "nodes": {
+    "ecc": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1780820131,
+        "narHash": "sha256-icI4kqx/+oLqM/ndjONoNY71aMCB+TLZpq6xz39i3oc=",
+        "owner": "affaan-m",
+        "repo": "everything-claude-code",
+        "rev": "90dfd9505dc860714cf3cc8216ad7bbb96d93365",
+        "type": "github"
+      },
+      "original": {
+        "owner": "affaan-m",
+        "repo": "everything-claude-code",
+        "type": "github"
+      }
+    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -174,6 +190,7 @@
     },
     "root": {
       "inputs": {
+        "ecc": "ecc",
         "home-manager": "home-manager",
         "kiri": "kiri",
         "nixos-wsl": "nixos-wsl",
