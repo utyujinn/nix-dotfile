@@ -1,4 +1,4 @@
-{ config, pkgs, lib, ... }:
+{ config, pkgs, lib, inputs, ... }:
 {
   system.stateVersion = "24.11";
 
@@ -306,7 +306,43 @@
     mesen
 
     # Pen (Wayland対応 libinput経由)
+    xf86_input_wacom
     libwacom
+
+    # 完全リセット用スクリプト（root権限）
+    (writeShellScriptBin "wacom-usb-reset" ''
+      if [ "$EUID" -ne 0 ]; then
+        echo "This script requires root privileges. Use: sudo wacom-usb-reset"
+        exit 1
+      fi
+
+      echo "=== Wacom USB Reset (Root) ==="
+
+      # Wacom USBデバイスを見つけてリセット
+      for device in /sys/bus/usb/devices/*/idVendor; do
+        if [ -f "$device" ] && [ "$(cat "$device" 2>/dev/null)" = "056a" ]; then
+          device_path=$(dirname "$device")
+          product_file="$device_path/idProduct"
+          if [ -f "$product_file" ] && [ "$(cat "$product_file" 2>/dev/null)" = "52b0" ]; then
+            echo "Found Wacom HID 52B0 at $device_path"
+            echo "Resetting USB device..."
+            echo 0 > "$device_path/authorized"
+            sleep 2
+            echo 1 > "$device_path/authorized"
+            echo "USB reset complete"
+            break
+          fi
+        fi
+      done
+
+      # カーネルモジュールのリロード
+      echo "Reloading wacom kernel module..."
+      ${pkgs.kmod}/bin/modprobe -r wacom 2>/dev/null || true
+      sleep 1
+      ${pkgs.kmod}/bin/modprobe wacom
+
+      echo "=== USB reset complete ==="
+    '')
   ];
 
   environment.sessionVariables = {
