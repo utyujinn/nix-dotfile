@@ -138,6 +138,9 @@
   zramSwap.enable = true;
   services.earlyoom.enable = true;
 
+  # トンネルは使うときだけ: sudo systemctl start cloudflared-tunnel-laptop
+  systemd.services.cloudflared-tunnel-laptop.wantedBy = lib.mkForce [ ];
+
   # 画面の配信（Moonlight で見る）。起動は i3 の config から
   services.sunshine = {
     enable = true;
@@ -179,6 +182,7 @@
 
   virtualisation = {
     docker.enable = true;
+    docker.enableOnBoot = false; # 使うとき（docker コマンド）に起動する
     podman.enable = true;
   };
   
@@ -220,6 +224,9 @@
         BACKLIGHT_CONTROL_ON_BAT = 0;
         RESTORE_DEVICE_STATE_ON_STARTUP = 0;
         DEVICES_TO_ENABLE_ON_STARTUP = "wifi bluetooth";
+        # 電池のときは省電力寄りにする（重く感じたらこの2行を消す）
+        PLATFORM_PROFILE_ON_BAT = "low-power";
+        CPU_BOOST_ON_BAT = 0;
       };
     };
     
