@@ -185,10 +185,12 @@ exec_always --no-startup-id picom --config ~/.config/picom/picom.conf
 exec_always --no-startup-id sudo pkill feh; feh --randomize --bg-scale $HOME/Pictures/wallpapers/*/*
 exec_always --no-startup-id sudo pkill flameshot;flameshot
 exec_always --no-startup-id sudo pkill; onboard; onboard
-exec_always --no-startup-id sudo xkeysnail $HOME/.config/xkeysnail/config.py
+exec_always --no-startup-id sudo pkill -f '^[^ ]*python[^ ]* [^ ]*xkeysnail'; sudo xkeysnail $HOME/.config/xkeysnail/config.py
 exec_always --no-startup-id sudo pkill espanso;espanso service start --unmanaged
 exec_always --no-startup-id autorandr --change
 exec_always --no-startup-id sudo pkill touchegg;touchegg
+# startx だと自動起動しないので、X の情報を渡してから起動する
+exec --no-startup-id systemctl --user import-environment DISPLAY XAUTHORITY && systemctl --user start sunshine
 
 for_window [class="viry"] floating enable
 for_window [class="Onboard"] floating enable

@@ -77,6 +77,35 @@
   networking.firewall = {
     allowedTCPPorts = [ 3000 ]; # TCP
     # allowedUDPPorts = [ ... ]; # UDP
+    # SSH と Sunshine は Tailscale 経由だけ受け付ける
+    interfaces.tailscale0 = {
+      allowedTCPPorts = [ 22 47984 47989 48010 ];
+      allowedUDPPorts = [ 47998 47999 48000 48002 48010 ];
+    };
+  };
+
+  services.openssh = {
+    enable = true;
+    openFirewall = false;
+    settings = {
+      PasswordAuthentication = false;
+      KbdInteractiveAuthentication = false;
+      PermitRootLogin = "no";
+    };
+  };
+  users.users.utyujin.openssh.authorizedKeys.keys = [
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINsjtkpr1eJNz/y0ClZwD5MRTsNJmHBeyElqv/gJymFL desktop-g1k474b"
+  ];
+
+  # スワップが無いので、メモリが足りないと固まる。圧縮スワップと早めの強制終了で防ぐ
+  zramSwap.enable = true;
+  services.earlyoom.enable = true;
+
+  # 画面の配信（Moonlight で見る）。起動は i3 の config から
+  services.sunshine = {
+    enable = true;
+    autoStart = true;
+    capSysAdmin = true;
   };
   
   networking.nameservers = [ "1.1.1.3" "1.0.0.3" ];
@@ -269,6 +298,8 @@
     brightnessctl
     pavucontrol
     xkeysnail
+    evtest    # キーボードが効かないときの調査用
+    libinput
     onboard
     unar
     poppler-utils
